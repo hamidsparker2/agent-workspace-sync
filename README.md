@@ -1,91 +1,107 @@
-# GitHub Projects
+# Agent Workspace Sync
 
-یک اپ دسکتاپ سبک برای نگه‌داری snapshotهای ZIP از پوشه‌های پروژه در GitHub Releases خصوصی.
+Keep AI-assisted coding projects in sync across multiple laptops.
 
-## این پروژه چه کار می‌کند؟
+Agent Workspace Sync is a desktop utility for people who use Codex, Claude Code, Cursor, or another coding agent on more than one computer. It lets you push a project folder to a private GitHub repository and pull it onto another laptop so you can continue working from the same project state.
 
-GitHub Projects فایل‌های یک پوشه را جمع می‌کند، فایل‌های حساس و پوشه‌های غیرضروری را کنار می‌گذارد، با Gitleaks برای پیدا کردن secret اسکن می‌کند و یک `project.zip` نسخه‌دار را در Release یک repository خصوصی در GitHub ذخیره می‌کند.
+## Why it exists
 
-همچنین می‌تواند آخرین snapshot را روی دستگاه دیگری دانلود و با فایل‌های محلی merge کند. فایل‌های محلی که فقط روی دستگاه وجود دارند حذف نمی‌شوند؛ اگر فایلی هم‌زمان در هر دو طرف تغییر کرده باشد، Download متوقف می‌شود تا بدون اجازه‌ی کاربر چیزی overwrite نشود.
+AI coding workflows often move between a primary laptop, a second laptop, and different workspaces. This tool provides one simple workflow:
 
-## امکانات
+```text
+Laptop A → upload project snapshot → private GitHub repository
+Laptop B ← download and merge snapshot ← private GitHub repository
+```
 
-- ساخت repository خصوصی جدید یا استفاده از repository خصوصی موجود
-- Upload و Download نسخه‌دار از طریق GitHub Releases
-- انتخاب و ذخیره‌ی پوشه‌ی محلی برای هر repository
-- بررسی checksum بعد از upload و download
-- اسکن secret قبل از upload
-- نگه‌داشتن فایل‌های محلیِ فقط-محلی هنگام Download
-- تشخیص conflict و گزینه‌ی صریح برای جایگزینی conflictها
-- ذخیره‌ی لینک‌های shared ChatGPT در یادداشت Release
-- رابط گرافیکی با پشتیبانی از پنجره‌های کوچک و بزرگ
+The project files are stored as versioned ZIP assets in GitHub Releases. Each upload creates a new snapshot, so previous versions remain available.
 
-## نصب و اجرا
+## Features
+
+- Sync project folders between multiple laptops
+- Works alongside Codex and other coding agents
+- Create a new private GitHub repository or use an existing one
+- Upload and download versioned project snapshots
+- Remember a local folder for each repository
+- Verify upload and download checksums
+- Scan staged files with Gitleaks before upload
+- Exclude credentials, secrets, caches, virtual environments, and dependency folders
+- Keep local-only files when downloading
+- Detect local/remote conflicts before overwriting files
+- Optionally replace conflicts with an explicit user action
+- Store named shared ChatGPT conversation links in Release notes
+
+## Download
+
+Download the latest release from [GitHub Releases](https://github.com/hamidsparker2/agent-workspace-sync/releases).
+
+- **Windows:** download `Agent-Workspace-Sync-Windows.zip`, extract it, and run `install-windows.ps1` with PowerShell.
+- **macOS:** download `Agent-Workspace-Sync-macOS.zip`, extract it, and open `Install-Mac.command`.
+
+The packages include the application source, launchers, installers, security scan configuration, and app icon.
+
+## Requirements
 
 ### Windows
 
-پیش‌نیازها:
-
-- Python 3.11 یا جدیدتر از [python.org](https://www.python.org/downloads/windows/)، همراه با Tkinter
+- Python 3.11 or newer with Tkinter
 - Git
 - GitHub CLI (`gh`)
 - Gitleaks
 
-از بخش **Releases** فایل `GitHub-Projects-Windows.zip` را دانلود و Extract کنید. سپس یکی از این دو روش را انجام دهید:
-
-1. `install-windows.ps1` را با PowerShell اجرا کنید؛ وابستگی Python را نصب می‌کند و میان‌بر Start Menu می‌سازد.
-2. برای اجرای دستی، در همان پوشه این دستور را بزنید:
+The Windows installer installs the Python `customtkinter` dependency and creates a Start Menu shortcut. If you prefer to run the app manually:
 
 ```powershell
 py -m pip install customtkinter
 py Open.pyw
 ```
 
-در اولین اجرا از دکمه‌ی **Account access** وارد GitHub شوید.
-
 ### macOS
 
-از بخش **Releases** فایل `GitHub-Projects-macOS.zip` را دانلود و Extract کنید، سپس `Install-Mac.command` را دوبار کلیک کنید. نصب‌کننده Homebrew، GitHub CLI، Gitleaks، Python/Tk و CustomTkinter را آماده می‌کند، ورود GitHub را انجام می‌دهد و برنامه‌ی `GitHub Projects.app` را در Applications می‌سازد.
+The macOS installer uses Homebrew to install Git, GitHub CLI, Gitleaks, Python/Tk, and CustomTkinter. It then creates `Agent Workspace Sync.app` in `/Applications` and starts it.
 
-اگر macOS اجرای فایل را مسدود کرد، روی فایل راست‌کلیک کنید، **Open** و دوباره **Open** را بزنید.
+If macOS blocks the command file, right-click it, choose **Open**, and confirm **Open** again.
 
-## روش کار معمول
+## Typical workflow
 
-1. برنامه را اجرا و با GitHub احراز هویت کنید.
-2. برای بار اول **New snapshot** را بزنید، نام repository و پوشه‌ی پروژه را انتخاب کنید.
-3. برنامه repository خصوصی را می‌سازد، snapshot را اسکن می‌کند و به‌صورت Release Asset آپلود می‌کند.
-4. روی دستگاه دیگر، همان repository را انتخاب و **Download** را بزنید.
-5. اگر conflict وجود داشت، ابتدا فایل‌ها را بررسی کنید؛ فقط در صورت اطمینان گزینه‌ی **Replace local conflicts during Download** را فعال کنید.
+1. Launch Agent Workspace Sync and use **Account access** to sign in to GitHub.
+2. On the first laptop, choose **New snapshot**, enter a repository name, and select the project folder.
+3. The app filters excluded files, scans the staged snapshot for secrets, compresses it, and uploads `project.zip` to a private GitHub Release.
+4. On another laptop, sign in with the same GitHub account and select the repository.
+5. Choose **Download** and select the local project folder.
+6. Open the project in Codex or your preferred coding agent and continue working.
+7. Upload again whenever you want to create a new cross-device snapshot.
 
-هر upload یک Release با tag شبیه `project-zip-20261226-...` می‌سازد. نسخه‌های قبلی از صفحه‌ی Releases قابل دریافت‌اند.
+Each upload receives a tag such as `project-zip-20261226-...`. Older snapshots remain in the repository's Releases page.
 
-## چه فایل‌هایی نادیده گرفته می‌شوند؟
+## Conflict behavior
 
-برای امنیت، metadata گیت، cacheها، virtual environmentها، `node_modules`، فایل‌های credential و الگوهایی مانند `.env`، `.pem`، `.key`، token و password وارد snapshot نمی‌شوند. این فهرست در `projects.py` تعریف شده است و `.gitignore` پروژه‌ی مقصد روی snapshot اثر ندارد.
+Downloads are intentionally conservative. Files that exist only on the local laptop are preserved. If the same file changed locally and in the downloaded snapshot, the download stops and asks you to resolve the conflict.
 
-قبل از فشرده‌سازی، staged snapshot با Gitleaks اسکن می‌شود. در صورت پیدا شدن مورد مشکوک، هیچ فایلی upload نمی‌شود.
+After reviewing the files, enable **Replace local conflicts during Download** only when the remote version should win.
 
-## حریم خصوصی و محدودیت‌ها
+## Security and privacy
 
-- repositoryها باید private و متعلق به همان حساب کاربر باشند.
-- محتوای فایل‌ها داخل Release خصوصی GitHub ذخیره می‌شود؛ دسترسی آن تابع دسترسی GitHub است.
-- لینک‌های ChatGPT فقط به‌صورت URL در Release notes ذخیره می‌شوند، نه محتوای گفتگو.
-- سقف هر Release asset در GitHub برابر ۲ GiB است.
-- روی macOS ممکن است لازم باشد دسترسی Files and Folders یا Full Disk Access را برای برنامه تأیید کنید.
+- Project repositories created by the app are private and must belong to your GitHub account.
+- Git metadata, credential files, common caches, virtual environments, `node_modules`, and secret-like filenames are excluded from snapshots.
+- Gitleaks scans the staged snapshot before any upload. If the scan finds a possible secret, nothing is uploaded.
+- Release assets are stored in GitHub and follow GitHub repository permissions.
+- ChatGPT links are stored as URLs in Release notes; the conversation contents are not copied.
+- GitHub limits a single Release asset to 2 GiB.
+- macOS may require Files and Folders or Full Disk Access permission for the selected project folder.
 
-## ساختار اصلی
+## Project layout
 
 ```text
 outputs/GitHubProjects/
-├── projects.py             # منطق رابط کاربری، snapshot، upload و download
-├── Open.pyw                # launcher ویندوز
-├── Open.command            # launcher خط فرمان macOS
-├── Install-Mac.command     # نصب‌کننده macOS و ساخت .app
-├── install-windows.ps1     # نصب‌کننده Windows
+├── projects.py             # UI, snapshot, upload, download, and conflict logic
+├── Open.pyw                # Windows launcher
+├── Open.command            # macOS command-line launcher
+├── Install-Mac.command     # macOS installer and app-bundle builder
+├── install-windows.ps1     # Windows installer
 ├── GitHub Projects.applescript
-└── assets/                 # آیکن برنامه
+└── assets/                 # Application icons
 ```
 
-## مجوز
+## License
 
-این repository در حال حاضر برای استفاده‌ی شخصی و خصوصی آماده شده است. اگر قرار است عمومی شود، قبل از public کردن مجوز و سیاست مدیریت secret را مشخص کنید.
+This repository is published for personal and team use. Add a formal open-source license before redistributing it under specific terms.

@@ -1,4 +1,4 @@
-"""Private ZIP snapshots stored as versioned GitHub release assets."""
+"""Agent Workspace Sync: private ZIP snapshots stored in GitHub Releases."""
 from pathlib import Path, PureWindowsPath
 import datetime
 import fnmatch
@@ -161,9 +161,9 @@ def snapshot(source,temp,report):
             raise ValueError(
                 "macOS denied access to this folder:\n"
                 f"{exc.filename or source}\n\n"
-                "Allow GitHub Projects to access the folder in System Settings > "
+                "Allow Agent Workspace Sync to access the folder in System Settings > "
                 "Privacy & Security > Files and Folders, then quit and reopen the app. "
-                "If GitHub Projects is not listed, add it under Full Disk Access."
+                "If Agent Workspace Sync is not listed, add it under Full Disk Access."
             ) from exc
         raise ValueError(f"Cannot read this folder or one of its files: {exc.filename or source}") from exc
     report("Scanning snapshot for secrets…",None)
@@ -359,7 +359,7 @@ BG="#0e1018";CARD="#191c29";ROW="#222637";INK="#f4f4ff";MUTED="#adb1c7";ACC="#ba
 class Window:
     def __init__(self,root):
         self.root=root;self.queue=queue.Queue();self.busy=False;self.owner="";self.rows=[];self.selected=None;self.controls=[]
-        root.configure(fg_color=BG);root.title("GitHub Projects")
+        root.configure(fg_color=BG);root.title("Agent Workspace Sync")
         width=max(480,min(1080,root.winfo_screenwidth()-80))
         height=max(380,min(900,root.winfo_screenheight()-30))
         root.geometry(f"{width}x{height}");root.minsize(480,360)
@@ -371,7 +371,7 @@ class Window:
         self.page.grid(row=0,column=0,sticky="nsew")
         root.bind("<Configure>",self.resize_layout,add="+")
         head=ct.CTkFrame(self.page,fg_color="transparent");head.pack(fill="x",padx=24,pady=(14,6))
-        self.title_label=label(head,"GitHub Projects",28,weight="bold")
+        self.title_label=label(head,"Agent Workspace Sync",28,weight="bold")
         self.title_label.pack(side="left",anchor="w")
         head_actions=ct.CTkFrame(head,fg_color="transparent");head_actions.pack(side="right")
         self.head_actions=head_actions
@@ -381,7 +381,7 @@ class Window:
         left=ct.CTkFrame(hero,fg_color="transparent");left.pack(side="left",padx=24,pady=20)
         self.hero_left=left;self.hero=hero
         label(left,"Folder snapshots",24,weight="bold").pack(anchor="w")
-        self.subtitle=label(left,"Back up a folder as a private ZIP on GitHub.",14,color="#d7d0ed",justify="left")
+        self.subtitle=label(left,"Sync an agent workspace across your laptops.",14,color="#d7d0ed",justify="left")
         self.subtitle.pack(anchor="w")
         self.new_snapshot_button=self.button(hero,"＋  New snapshot",lambda:self.send(True),True)
         self.new_snapshot_button.pack(side="right",padx=18)
@@ -457,7 +457,7 @@ class Window:
                 self.display(error and "Action failed" or "Ready",0)
                 if error:
                     if msg.startswith("Loading repositories"):self.connection.configure(text="Connection unavailable",text_color="#efa8a5")
-                    messagebox.showerror("GitHub Projects",error,parent=self.root)
+                    messagebox.showerror("Agent Workspace Sync",error,parent=self.root)
                 elif callable(result):result()
                 elif isinstance(result,tuple):self.render(*result)
                 elif result:self.refresh(result)
@@ -625,7 +625,7 @@ class Window:
 def main():
     if sys.platform=="win32":
         import ctypes
-        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("GitHubProjects.Desktop")
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("AgentWorkspaceSync.Desktop")
     root=ct.CTk()
     icon=BASE/"assets/github-projects-icon.ico"
     if sys.platform=="win32" and icon.exists():

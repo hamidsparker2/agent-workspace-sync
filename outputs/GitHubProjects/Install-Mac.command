@@ -26,21 +26,21 @@ ditto "$PWD" "$HOME/.github-projects/app"
 rm -rf "$HOME/.github-projects/app/__pycache__"
 
 # Build a proper macOS app bundle with the supplied rounded-square icon.
-APP="/Applications/GitHub Projects.app"
+APP="/Applications/Agent Workspace Sync.app"
 BUILD_ROOT="$(mktemp -d "$HOME/.github-projects/build.XXXXXX")"
-TMP_APP="$BUILD_ROOT/GitHub Projects.app"
+TMP_APP="$BUILD_ROOT/Agent Workspace Sync.app"
 osacompile -o "$TMP_APP" "$PWD/GitHub Projects.applescript"
-/usr/libexec/PlistBuddy -c 'Set :CFBundleIdentifier com.githubprojects.desktop' "$TMP_APP/Contents/Info.plist" 2>/dev/null || \
-  /usr/libexec/PlistBuddy -c 'Add :CFBundleIdentifier string com.githubprojects.desktop' "$TMP_APP/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c 'Set :CFBundleName GitHub Projects' "$TMP_APP/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c 'Set :CFBundleDisplayName GitHub Projects' "$TMP_APP/Contents/Info.plist" 2>/dev/null || \
-  /usr/libexec/PlistBuddy -c 'Add :CFBundleDisplayName string GitHub Projects' "$TMP_APP/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c 'Set :CFBundleIdentifier com.agentworkspacesync.desktop' "$TMP_APP/Contents/Info.plist" 2>/dev/null || \
+  /usr/libexec/PlistBuddy -c 'Add :CFBundleIdentifier string com.agentworkspacesync.desktop' "$TMP_APP/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c 'Set :CFBundleName Agent Workspace Sync' "$TMP_APP/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c 'Set :CFBundleDisplayName Agent Workspace Sync' "$TMP_APP/Contents/Info.plist" 2>/dev/null || \
+  /usr/libexec/PlistBuddy -c 'Add :CFBundleDisplayName string Agent Workspace Sync' "$TMP_APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c 'Set :CFBundleIconFile GitHubProjects' "$TMP_APP/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c 'Add :NSDesktopFolderUsageDescription string GitHub Projects needs access to the project folder you select so it can create a snapshot.' "$TMP_APP/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c 'Add :NSDocumentsFolderUsageDescription string GitHub Projects needs access to the project folder you select so it can create a snapshot.' "$TMP_APP/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c 'Add :NSDownloadsFolderUsageDescription string GitHub Projects needs access to the project folder you select so it can create a snapshot.' "$TMP_APP/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c 'Add :NSRemovableVolumesUsageDescription string GitHub Projects needs access to the project folder you select so it can create a snapshot.' "$TMP_APP/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c 'Add :NSNetworkVolumesUsageDescription string GitHub Projects needs access to the project folder you select so it can create a snapshot.' "$TMP_APP/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c 'Add :NSDesktopFolderUsageDescription string Agent Workspace Sync needs access to the project folder you select so it can create a snapshot.' "$TMP_APP/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c 'Add :NSDocumentsFolderUsageDescription string Agent Workspace Sync needs access to the project folder you select so it can create a snapshot.' "$TMP_APP/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c 'Add :NSDownloadsFolderUsageDescription string Agent Workspace Sync needs access to the project folder you select so it can create a snapshot.' "$TMP_APP/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c 'Add :NSRemovableVolumesUsageDescription string Agent Workspace Sync needs access to the project folder you select so it can create a snapshot.' "$TMP_APP/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c 'Add :NSNetworkVolumesUsageDescription string Agent Workspace Sync needs access to the project folder you select so it can create a snapshot.' "$TMP_APP/Contents/Info.plist"
 ICONSET="$BUILD_ROOT/GitHubProjects.iconset"
 mkdir -p "$ICONSET"
 ICON="$HOME/.github-projects/app/assets/github-projects-icon.png"
@@ -52,12 +52,12 @@ done
 iconutil -c icns "$ICONSET" -o "$TMP_APP/Contents/Resources/GitHubProjects.icns"
 if [ -d "$APP" ]; then
   /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -u "$APP" || true
-  mv "$APP" "$HOME/.Trash/GitHub Projects previous $(date +%s).app"
+  mv "$APP" "$HOME/.Trash/Agent Workspace Sync previous $(date +%s).app"
 fi
 ditto "$TMP_APP" "$APP"
-/usr/libexec/PlistBuddy -c 'Set :CFBundleName GitHub Projects' "$APP/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c 'Set :CFBundleDisplayName GitHub Projects' "$APP/Contents/Info.plist" 2>/dev/null || \
-  /usr/libexec/PlistBuddy -c 'Add :CFBundleDisplayName string GitHub Projects' "$APP/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c 'Set :CFBundleName Agent Workspace Sync' "$APP/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c 'Set :CFBundleDisplayName Agent Workspace Sync' "$APP/Contents/Info.plist" 2>/dev/null || \
+  /usr/libexec/PlistBuddy -c 'Add :CFBundleDisplayName string Agent Workspace Sync' "$APP/Contents/Info.plist"
 # Re-sign after changing Info.plist and resources so macOS can associate privacy
 # prompts with this stable bundle identifier.
 codesign --force --deep --sign - "$APP"
@@ -72,5 +72,5 @@ gh auth setup-git --hostname github.com
 
 chmod +x Open.command
 echo
-echo "Installation complete. Starting GitHub Projects."
+echo "Installation complete. Starting Agent Workspace Sync."
 open -a "$APP"
