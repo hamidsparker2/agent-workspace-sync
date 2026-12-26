@@ -1,0 +1,13 @@
+[extend]
+useDefault = true
+[[rules]]
+id = "plaintext-sensitive-assignment"
+description = "Potential plaintext credential"
+regex = '''(?i)(?:passwd|password|api[_-]?key|access[_-]?token|client[_-]?secret)["']?\s*[:=]\s*["']?[^\s"']{4,}'''
+
+[[rules.allowlists]]
+description = "Exact synthetic value in the local sync regression fixtures"
+condition = "AND"
+paths = ['''(?:^|[/\\])work[/\\](?:check\.py|checks-[a-f0-9]{32}[/\\]b[/\\]file\.txt)$''']
+regexTarget = "match"
+regexes = ['''^password\s*=\s*"fake_test_value$''']
